@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gnanganga School | Nurturing Future Leaders</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                            950: '#1e1b4b',
+                        },
+                        accent: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        dark: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#030712'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .page-transition {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+        .hidden-page {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .active-page {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom scrollbar for premium dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f46e5;
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-slate-100 font-sans flex flex-col min-h-screen antialiased">
+
+    <!-- NAVIGATION HEADER -->
+    <header class="sticky top-0 z-50 bg-dark-950/80 backdrop-blur-md border-b border-slate-800 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-brand-900/30">
+                        <i class="fa-solid fa-graduation-cap text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-white block">GNANGANGA SCHOOL</span>
+                        <span class="text-[10px] uppercase tracking-widest font-bold text-brand-500 block -mt-1">Nurturing Excellence</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-white bg-brand-600 transition-all duration-200">
+                        <i class="fa-solid fa-house mr-1.5"></i>Home
+                    </button>
+                    <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-900 transition-all duration-200">
+                        <i class="fa-solid fa-chart-pie mr-1.5"></i>Portal Dashboard
+                    </button>
+                    <button onclick="navigateTo('contact')" id="nav-contact" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-900 transition-all duration-200">
+                        <i class="fa-solid fa-envelope mr-1.5"></i>Contact Us
+                    </button>
+                </nav>
+
+                <!-- Action Button & Hamburger -->
+                <div class="flex items-center gap-4">
+                    <button onclick="openModal('enrollModal')" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 transition-all shadow-lg hover:shadow-brand-500/25 hover:-translate-y-0.5">
+                        Enroll Now
+                    </button>
+                    
+                    <!-- Mobile Hamburger Menu Button -->
+                    <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-400 hover:bg-slate-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-t border-slate-800 shadow-xl px-4 py-4 space-y-2 absolute w-full left-0 z-40">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-300 hover:bg-brand-900/50 hover:text-white flex items-center transition-all">
+                <i class="fa-solid fa-house w-6 text-brand-500"></i>Home
+            </button>
+            <button onclick="navigateTo('dashboard'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-300 hover:bg-brand-900/50 hover:text-white flex items-center transition-all">
+                <i class="fa-solid fa-chart-pie w-6 text-brand-500"></i>Portal Dashboard
+            </button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-slate-300 hover:bg-brand-900/50 hover:text-white flex items-center transition-all">
+                <i class="fa-solid fa-envelope w-6 text-brand-500"></i>Contact Us
+            </button>
+            <hr class="border-slate-800 my-2">
+            <button onclick="openModal('enrollModal'); toggleMobileMenu()" class="w-full text-center py-3 rounded-xl text-base font-bold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 transition-all shadow-md">
+                Enroll Now
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN BODY CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ========================================== PAGE 1: HOME PAGE ========================================== -->
+        <div id="page-home" class="page-transition active-page">
+            
+            <!-- Hero Banner Section -->
+            <section class="relative bg-gradient-to-b from-dark-950 via-slate-900 to-dark-950 overflow-hidden py-16 lg:py-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid lg:grid-cols-12 gap-12 items-center">
+                        <!-- Left text layout -->
+                        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-brand-950 border border-brand-500/30 text-brand-100 tracking-wide uppercase">
+                                <i class="fa-solid fa-star text-accent-400 animate-pulse"></i> Ranked #1 Academic Institution
+                            </span>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15]">
+                                Empowering Minds, <br>
+                                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-indigo-400 to-violet-400">Shaping Tomorrow's</span> Leaders
+                            </h1>
+                            <p class="text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 font-medium">
+                                Gnanganga School offers a meticulously designed curriculum blending rigorous academic models, high-performance STEM structures, comprehensive arts guidance, and high-caliber leadership programs within a state-of-the-art campus environment.
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                                <button onclick="navigateTo('dashboard')" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold text-white bg-brand-600 hover:bg-brand-700 transition-all shadow-lg hover:shadow-brand-500/35 flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-circle-play"></i> Explore Campus Hub
+                                </button>
+                                <button onclick="navigateTo('contact')" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold text-slate-300 bg-slate-900 border border-slate-800 hover:bg-slate-800 transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-calendar"></i> Book a Private Tour
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Vector Graphic / Illustrated Media with Student Image #1 -->
+                        <div class="lg:col-span-5 relative">
+                            <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+                                <!-- Styled decorative blob -->
+                                <div class="absolute -top-12 -left-12 w-64 h-64 bg-brand-500/10 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-pulse"></div>
+                                <div class="absolute -bottom-16 -right-12 w-64 h-64 bg-emerald-500/10 rounded-full mix-blend-multiply filter blur-3xl opacity-60 animate-pulse"></div>
+                                
+                                <!-- Core hero illustration box -->
+                                <div class="relative bg-slate-900 p-6 rounded-3xl shadow-2xl border border-slate-800 backdrop-blur-sm">
+                                    <div class="aspect-video w-full rounded-2xl bg-slate-950 relative overflow-hidden flex items-center justify-center text-white group cursor-pointer" onclick="openModal('videoModal')">
+                                        <!-- Real Student Image 1 (Unsplash with backup error fallback) -->
+                                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=600" 
+                                             onerror="this.src='https://placehold.co/600x400/111827/ffffff?text=Gnanganga+Student+1'"
+                                             alt="Gnanganga Student Learning" 
+                                             class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-all duration-500">
+                                        
+                                        <!-- Mock video poster frame overlay -->
+                                        <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/40 to-transparent flex flex-col justify-between p-4">
+                                            <span class="bg-black/70 backdrop-blur-md text-[11px] px-2.5 py-1 rounded-full self-start font-medium text-slate-300 tracking-wide border border-slate-700">
+                                                <i class="fa-solid fa-play mr-1.5 text-brand-400"></i> Virtual Campus Tour
+                                            </span>
+                                            <div class="flex items-center gap-2 text-left">
+                                                <i class="fa-solid fa-location-dot text-rose-500"></i>
+                                                <div>
+                                                    <p class="text-xs font-bold text-white">Gnanganga School Campus</p>
+                                                    <p class="text-[10px] text-slate-300">Modern Digital Hub</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Play Button -->
+                                        <div class="w-16 h-16 rounded-full bg-brand-600/90 text-white flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-all duration-300 z-10 border border-brand-400/30">
+                                            <i class="fa-solid fa-play text-2xl ml-1"></i>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Interactive Stat Badges overlapping -->
+                                    <div class="mt-6 grid grid-cols-2 gap-4">
+                                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                                            <p class="text-3xl font-extrabold text-brand-400">100%</p>
+                                            <p class="text-xs font-semibold text-slate-400 mt-1">College Acceptance</p>
+                                        </div>
+                                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+                                            <p class="text-3xl font-extrabold text-emerald-400">10:1</p>
+                                            <p class="text-xs font-semibold text-slate-400 mt-1">Student-Teacher Ratio</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Student Gallery Section (Displaying Student Images 1, 2, 3, & 4) -->
+            <section class="py-16 bg-slate-900/60 border-t border-b border-slate-800/80">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Vibrant Campus Life</span>
+                        <h2 class="text-3xl font-extrabold text-white">Student Showcase & Environments</h2>
+                        <p class="text-slate-400 text-sm font-medium">Empowering students through state-of-the-art facilities, active collaborations, and dynamic learning environments.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Image 1 Card -->
+                        <div class="group bg-dark-950 rounded-2xl border border-slate-800 overflow-hidden shadow-lg hover:border-brand-500/50 transition-all duration-300">
+                            <div class="aspect-square relative overflow-hidden bg-slate-900">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=500" 
+                                     onerror="this.src='https://placehold.co/500x500/1e1b4b/ffffff?text=Academic+Student'"
+                                     alt="Academic Excellence Student" 
+                                     class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent opacity-90"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <span class="text-[10px] font-bold bg-brand-600/80 text-white px-2.5 py-1 rounded-md border border-brand-400/20 uppercase tracking-wider font-semibold">Aesthetic Arts</span>
+                                    <h4 class="text-sm font-bold text-white mt-1.5">Creative Design &amp; Media</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image 2 Card -->
+                        <div class="group bg-dark-950 rounded-2xl border border-slate-800 overflow-hidden shadow-lg hover:border-brand-500/50 transition-all duration-300">
+                            <div class="aspect-square relative overflow-hidden bg-slate-900">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=500" 
+                                     onerror="this.src='https://placehold.co/500x500/1e1b4b/ffffff?text=STEM+Student'"
+                                     alt="STEM Student" 
+                                     class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent opacity-90"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <span class="text-[10px] font-bold bg-indigo-600/80 text-white px-2.5 py-1 rounded-md border border-indigo-400/20 uppercase tracking-wider font-semibold">STEM Leadership</span>
+                                    <h4 class="text-sm font-bold text-white mt-1.5">Robotics &amp; Applied Physics</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image 3 Card -->
+                        <div class="group bg-dark-950 rounded-2xl border border-slate-800 overflow-hidden shadow-lg hover:border-brand-500/50 transition-all duration-300">
+                            <div class="aspect-square relative overflow-hidden bg-slate-900">
+                                <img src="https://images.unsplash.com/photo-1517256064527-09c53b2d0bc6?auto=format&fit=crop&q=80&w=500" 
+                                     onerror="this.src='https://placehold.co/500x500/1e1b4b/ffffff?text=Collaboration'"
+                                     alt="Collaboration Activities" 
+                                     class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent opacity-90"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <span class="text-[10px] font-bold bg-emerald-600/80 text-white px-2.5 py-1 rounded-md border border-emerald-400/20 uppercase tracking-wider font-semibold">Collaboration</span>
+                                    <h4 class="text-sm font-bold text-white mt-1.5">Peer Study Communities</h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Image 4 Card -->
+                        <div class="group bg-dark-950 rounded-2xl border border-slate-800 overflow-hidden shadow-lg hover:border-brand-500/50 transition-all duration-300">
+                            <div class="aspect-square relative overflow-hidden bg-slate-900">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=500" 
+                                     onerror="this.src='https://placehold.co/500x500/1e1b4b/ffffff?text=Athlete+Student'"
+                                     alt="Athlete Student" 
+                                     class="w-full h-full object-cover transition-all duration-500 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent opacity-90"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <span class="text-[10px] font-bold bg-rose-600/80 text-white px-2.5 py-1 rounded-md border border-rose-400/20 uppercase tracking-wider font-semibold">Global Fellowship</span>
+                                    <h4 class="text-sm font-bold text-white mt-1.5">Sports &amp; Global Fellowship</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Academic Pillars & Key Programs -->
+            <section class="py-20 bg-dark-950">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Core Foundations</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Academic Pillars of Gnanganga</h2>
+                        <p class="text-slate-400 font-medium">Providing an educational paradigm that seamlessly integrates critical thinking, modern technological expertise, character development, and physical fitness.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Pillar Card 1 -->
+                        <div class="group bg-slate-900/40 rounded-3xl p-8 border border-slate-800/80 hover:border-brand-500/50 hover:bg-slate-900 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-950 border border-brand-500/20 text-brand-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-all duration-300">
+                                <i class="fa-solid fa-microscope"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">STEM &amp; Advanced Robotics</h3>
+                            <p class="text-slate-400 leading-relaxed text-sm font-medium">
+                                Empowering students through state-of-the-art laboratories, customized programming workshops, automated engineering, and comprehensive academic modules.
+                            </p>
+                            <button onclick="navigateTo('dashboard')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-400 hover:text-brand-300">
+                                Learn More <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-all"></i>
+                            </button>
+                        </div>
+
+                        <!-- Pillar Card 2 -->
+                        <div class="group bg-slate-900/40 rounded-3xl p-8 border border-slate-800/80 hover:border-indigo-500/50 hover:bg-slate-900 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-950 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-all duration-300">
+                                <i class="fa-solid fa-masks-theater"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Fine Arts &amp; Humanities</h3>
+                            <p class="text-slate-400 leading-relaxed text-sm font-medium">
+                                Fostering creative expression through contemporary design studios, theatrical performances, classical literature, and globally certified multi-language coursework.
+                            </p>
+                            <button onclick="navigateTo('dashboard')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-400 hover:text-brand-300">
+                                Learn More <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-all"></i>
+                            </button>
+                        </div>
+
+                        <!-- Pillar Card 3 -->
+                        <div class="group bg-slate-900/40 rounded-3xl p-8 border border-slate-800/80 hover:border-emerald-500/50 hover:bg-slate-900 transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-950 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 transition-all duration-300">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Athletics &amp; Physical Fitness</h3>
+                            <p class="text-slate-400 leading-relaxed text-sm font-medium">
+                                Developing leadership, dedication, and collaborative resilience through elite sports facilities, track and field championships, competitive swimming, and structured wellness initiatives.
+                            </p>
+                            <button onclick="navigateTo('dashboard')" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-400 hover:text-brand-300">
+                                Learn More <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-all"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mid-Section Accent Card & Highlights -->
+            <section class="bg-gradient-to-r from-dark-950 to-slate-900 py-16 text-white border-t border-slate-800 relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-950/40 via-transparent to-transparent"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="space-y-6">
+                            <span class="text-xs font-bold uppercase tracking-widest text-accent-400">Why Choose Us?</span>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">An Ecosystem Built to Help Students Thrive</h2>
+                            <p class="text-slate-400 leading-relaxed text-sm sm:text-base font-medium">
+                                Beyond classrooms, Gnanganga School guarantees a secure, supportive, and vibrant environment. We prepare students for real-world success through contemporary digital platforms, expert psychological mentorship, and comprehensive college preparatory pathways.
+                            </p>
+                            
+                            <!-- Mini checklist items -->
+                            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs border border-emerald-500/30">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <span class="text-sm font-semibold text-slate-300">State-of-the-Art Smart Labs</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs border border-emerald-500/30">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <span class="text-sm font-semibold text-slate-300">Ivy League Preparatory Counseling</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs border border-emerald-500/30">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <span class="text-sm font-semibold text-slate-300">Global Student Exchange</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs border border-emerald-500/30">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                    <span class="text-sm font-semibold text-slate-300">24/7 Monitored Campus Safety</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial Quote Block -->
+                        <div class="bg-slate-900/80 backdrop-blur-md p-8 sm:p-10 rounded-3xl border border-slate-800 space-y-6">
+                            <i class="fa-solid fa-quote-left text-4xl text-brand-400/60 block"></i>
+                            <p class="text-lg italic text-slate-200 leading-relaxed font-medium">
+                                "Enrolling our children at Gnanganga School was the absolute best decision. The customized technology modules, interactive student portals, and exceptional character counseling helped them transition seamlessly into rigorous academic settings!"
+                            </p>
+                            <div class="flex items-center gap-4 border-t border-slate-800 pt-6">
+                                <div class="w-12 h-12 rounded-full bg-slate-800 overflow-hidden flex items-center justify-center text-brand-400 font-bold text-lg border border-slate-700">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white text-base">Sarah &amp; Robert Jenkins</h4>
+                                    <p class="text-xs text-brand-400 font-semibold">Parents of Gnanganga Alumni (Class of '25)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================== PAGE 2: DASHBOARD PORTAL ========================================== -->
+        <div id="page-dashboard" class="page-transition hidden-page">
+            <section class="py-12 bg-dark-950">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    
+                    <!-- Dashboard Header & Portal Selector -->
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-400 block mb-1">Interactive Portal Hub</span>
+                            <h1 class="text-3xl font-extrabold text-white">School Activity &amp; Resource Dashboard</h1>
+                            <p class="text-sm text-slate-400 mt-1 font-medium">A comprehensive portal simulated for parents, students, and faculty members.</p>
+                        </div>
+                        
+                        <!-- Role-based Selector Tab Controls -->
+                        <div class="flex bg-slate-900 p-1.5 rounded-xl border border-slate-800 self-start shadow-inner">
+                            <button onclick="setDashboardRole('student')" id="role-student" class="px-4 py-2 rounded-lg text-xs font-bold bg-brand-600 text-white transition-all shadow-sm">
+                                <i class="fa-solid fa-user-graduate mr-1.5"></i>Student Hub
+                            </button>
+                            <button onclick="setDashboardRole('parent')" id="role-parent" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">
+                                <i class="fa-solid fa-hands-holding-child mr-1.5"></i>Parent View
+                            </button>
+                            <button onclick="setDashboardRole('faculty')" id="role-faculty" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">
+                                <i class="fa-solid fa-chalkboard-user mr-1.5"></i>Faculty Desk
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Dynamic Dashboard Grid layout -->
+                    <div class="grid lg:grid-cols-12 gap-8">
+                        
+                        <!-- LEFT COLUMN: Live Feed / Activity / Quick Cards (Span 8) -->
+                        <div class="lg:col-span-8 space-y-8">
+                            
+                            <!-- Role-Specific Portal Dashboard Banner Panel -->
+                            <div class="bg-gradient-to-r from-brand-700 to-indigo-800 rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-2xl border border-brand-600/30">
+                                <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                                    <div class="space-y-2">
+                                        <div class="inline-block bg-white/20 px-3 py-1 rounded-md text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm shadow-sm" id="dashboard-role-label">
+                                            Student Portal
+                                        </div>
+                                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white" id="dashboard-welcome-heading">Welcome Back, Alex Miller!</h2>
+                                        <p class="text-sm text-indigo-100 font-medium" id="dashboard-role-desc">Class of 2027 • Grade XI • Science &amp; STEM Stream</p>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="text-right">
+                                            <p class="text-xs text-indigo-200">Current Semester GPA</p>
+                                            <p class="text-2xl font-black text-white" id="dashboard-metric-gpa">3.94 / 4.0</p>
+                                        </div>
+                                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-xl text-white backdrop-blur-sm border border-white/20">
+                                            <i class="fa-solid fa-award"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Background decor pattern -->
+                                <div class="absolute -right-16 -bottom-16 w-48 h-48 bg-white/5 rounded-full"></div>
+                            </div>
+
+                            <!-- Quick Dashboard Grid (Interactive widgets) -->
+                            <div class="grid sm:grid-cols-2 gap-6" id="interactive-widgets-grid">
+                                
+                                <!-- Widget 1: Today's Schedule Card -->
+                                <div class="bg-slate-900/60 rounded-2xl p-6 border border-slate-800 shadow-sm flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-4">
+                                            <h3 class="font-extrabold text-white text-base">Today's Schedule</h3>
+                                            <span class="text-xs font-bold text-brand-400 bg-brand-950 px-2 py-1 rounded-md border border-brand-500/20">4 Classes</span>
+                                        </div>
+                                        <div class="space-y-3" id="schedule-list-container">
+                                            <!-- Interactive dynamic schedule elements -->
+                                            <div class="flex items-center gap-3 p-2 bg-slate-950 rounded-xl hover:bg-slate-800/50 transition-all cursor-pointer border border-slate-900">
+                                                <span class="w-1.5 h-8 bg-brand-500 rounded-full"></span>
+                                                <div class="flex-1">
+                                                    <p class="text-xs font-bold text-slate-200">Advanced AP Chemistry</p>
+                                                    <p class="text-[10px] text-slate-400">Period 1 • Room 302 • Dr. Lisa Ray</p>
+                                                </div>
+                                                <span class="text-[10px] font-bold text-slate-500">08:30 AM</span>
+                                            </div>
+                                            <div class="flex items-center gap-3 p-2 bg-slate-950 rounded-xl hover:bg-slate-800/50 transition-all cursor-pointer border border-slate-900">
+                                                <span class="w-1.5 h-8 bg-indigo-500 rounded-full"></span>
+                                                <div class="flex-1">
+                                                    <p class="text-xs font-bold text-slate-200">Introduction to Robotics</p>
+                                                    <p class="text-[10px] text-slate-400">Period 2 • Lab B • Mr. Kevin Smith</p>
+                                                </div>
+                                                <span class="text-[10px] font-bold text-slate-500">10:15 AM</span>
+                                            </div>
+                                            <div class="flex items-center gap-3 p-2 bg-slate-950 rounded-xl hover:bg-slate-800/50 transition-all cursor-pointer border border-slate-900">
+                                                <span class="w-1.5 h-8 bg-emerald-500 rounded-full"></span>
+                                                <div class="flex-1">
+                                                    <p class="text-xs font-bold text-slate-200">Honors Pre-Calculus</p>
+                                                    <p class="text-[10px] text-slate-400">Period 4 • Hall C • Mrs. Jane Montgomery</p>
+                                                </div>
+                                                <span class="text-[10px] font-bold text-slate-500">01:00 PM</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="w-full text-center mt-4 pt-3 border-t border-slate-800 text-xs font-bold text-brand-400 hover:text-brand-300 flex items-center justify-center gap-1.5" onclick="triggerToast('Loading academic calendar...')">
+                                        View Full Weekly Timetable <i class="fa-solid fa-angle-right"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Widget 2: Assignments / Activities Tracker -->
+                                <div class="bg-slate-900/60 rounded-2xl p-6 border border-slate-800 shadow-sm flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-4">
+                                            <h3 class="font-extrabold text-white text-base">Tasks &amp; Assignments</h3>
+                                            <span class="text-xs font-bold text-amber-400 bg-amber-950 px-2 py-1 rounded-md border border-amber-500/20">2 Pending</span>
+                                        </div>
+                                        <div class="space-y-3" id="assignments-list-container">
+                                            <!-- Simulated checklist item -->
+                                            <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-800/50 cursor-pointer transition-all border border-transparent hover:border-slate-800">
+                                                <input type="checkbox" class="mt-1 w-4 h-4 text-brand-600 border-slate-700 bg-slate-950 rounded focus:ring-brand-500" checked onchange="triggerToast('Updated task status')">
+                                                <div>
+                                                    <p class="text-xs font-bold text-slate-200">Submit Chemistry Lab PDF</p>
+                                                    <p class="text-[10px] text-slate-400">Due Today at 11:59 PM</p>
+                                                </div>
+                                            </label>
+                                            <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-800/50 cursor-pointer transition-all border border-transparent hover:border-slate-800">
+                                                <input type="checkbox" class="mt-1 w-4 h-4 text-brand-600 border-slate-700 bg-slate-950 rounded focus:ring-brand-500" onchange="triggerToast('Updated task status')">
+                                                <div>
+                                                    <p class="text-xs font-bold text-slate-200">Complete Pre-Calculus Ex. 4.2</p>
+                                                    <p class="text-[10px] text-slate-400">Due Tomorrow at 08:30 AM</p>
+                                                </div>
+                                            </label>
+                                            <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-800/50 cursor-pointer transition-all border border-transparent hover:border-slate-800">
+                                                <input type="checkbox" class="mt-1 w-4 h-4 text-brand-600 border-slate-700 bg-slate-950 rounded focus:ring-brand-500" onchange="triggerToast('Updated task status')">
+                                                <div>
+                                                    <p class="text-xs font-bold text-slate-200">Draft Outline for Literature Essay</p>
+                                                    <p class="text-[10px] text-slate-400">Due in 3 days • Standard Assignment</p>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <button class="w-full text-center mt-4 pt-3 border-t border-slate-800 text-xs font-bold text-brand-400 hover:text-brand-300 flex items-center justify-center gap-1.5" onclick="triggerToast('Initiating portal uploader...')">
+                                        Upload Completed Assignments <i class="fa-solid fa-angle-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Cafeteria / Resources Feature Block -->
+                            <div class="bg-slate-900/60 rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-sm">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div>
+                                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-utensils text-accent-400"></i> Daily Cafeteria Lunch Menu
+                                        </h3>
+                                        <p class="text-xs text-slate-400 font-medium">Sourced from healthy, organic local farms.</p>
+                                    </div>
+                                    <span class="text-xs font-semibold text-slate-300 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full" id="canteen-day-label">Today's Specials</span>
+                                </div>
+
+                                <div class="grid sm:grid-cols-3 gap-4" id="canteen-menu-items">
+                                    <!-- Dish item 1 -->
+                                    <div class="p-4 bg-slate-950/60 rounded-2xl border border-slate-800 flex flex-col justify-between hover:scale-[1.02] transition-all">
+                                        <div>
+                                            <span class="text-[10px] uppercase font-bold text-emerald-400 tracking-wider bg-emerald-950/80 border border-emerald-500/20 px-2 py-0.5 rounded-md font-semibold">Vegan Option</span>
+                                            <h4 class="font-extrabold text-white text-sm mt-2">Organic Herb Quinoa Salad</h4>
+                                            <p class="text-[10px] text-slate-400 mt-1 font-medium">Grated cucumber, organic cherry tomatoes, and Greek lemon-oil vinaigrette.</p>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-850">
+                                            <span class="text-xs font-black text-white">$6.50</span>
+                                            <button onclick="triggerToast('Added Quinoa Salad to pre-order cart')" class="text-xs font-bold text-brand-400 hover:text-brand-300 flex items-center gap-1">
+                                                <i class="fa-solid fa-circle-plus"></i> Pre-order
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <!-- Dish item 2 -->
+                                    <div class="p-4 bg-slate-950/60 rounded-2xl border border-slate-800 flex flex-col justify-between hover:scale-[1.02] transition-all">
+                                        <div>
+                                            <span class="text-[10px] uppercase font-bold text-blue-400 tracking-wider bg-blue-950/80 border border-blue-500/20 px-2 py-0.5 rounded-md font-semibold">Chef's Choice</span>
+                                            <h4 class="font-extrabold text-white text-sm mt-2">Grilled Chicken &amp; Broccoli</h4>
+                                            <p class="text-[10px] text-slate-400 mt-1 font-medium">Seasoned grilled chicken breast, roasted garlic florets, and wild brown rice.</p>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-850">
+                                            <span class="text-xs font-black text-white">$8.00</span>
+                                            <button onclick="triggerToast('Added Grilled Chicken to pre-order cart')" class="text-xs font-bold text-brand-400 hover:text-brand-300 flex items-center gap-1">
+                                                <i class="fa-solid fa-circle-plus"></i> Pre-order
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <!-- Dish item 3 -->
+                                    <div class="p-4 bg-slate-950/60 rounded-2xl border border-slate-800 flex flex-col justify-between hover:scale-[1.02] transition-all">
+                                        <div>
+                                            <span class="text-[10px] uppercase font-bold text-amber-400 tracking-wider bg-amber-950/80 border border-amber-500/20 px-2 py-0.5 rounded-md font-semibold">Healthy Dessert</span>
+                                            <h4 class="font-extrabold text-white text-sm mt-2">Greek Yogurt Fruit Medley</h4>
+                                            <p class="text-[10px] text-slate-400 mt-1 font-medium">Natural wildflower honey, toasted almonds, fresh blueberries, and wild strawberries.</p>
+                                        </div>
+                                        <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-850">
+                                            <span class="text-xs font-black text-white">$4.50</span>
+                                            <button onclick="triggerToast('Added Greek Yogurt to pre-order cart')" class="text-xs font-bold text-brand-400 hover:text-brand-300 flex items-center gap-1">
+                                                <i class="fa-solid fa-circle-plus"></i> Pre-order
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT COLUMN: School Announcements & Event Calendar (Span 4) -->
+                        <div class="lg:col-span-4 space-y-8">
+                            
+                            <!-- Notice Board Card -->
+                            <div class="bg-slate-900/60 rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-sm">
+                                <h3 class="font-extrabold text-white text-lg flex items-center gap-2 mb-6">
+                                    <i class="fa-solid fa-bullhorn text-brand-400"></i> Board of Announcements
+                                </h3>
+                                
+                                <div class="space-y-6">
+                                    <!-- Announcement item 1 -->
+                                    <div class="space-y-2 pb-6 border-b border-slate-850">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[10px] uppercase font-extrabold text-red-400 bg-red-950/80 border border-red-500/20 px-2.5 py-1 rounded-md font-semibold">Urgent Alert</span>
+                                            <span class="text-[11px] text-slate-500 font-semibold">1 hour ago</span>
+                                        </div>
+                                        <h4 class="font-bold text-white text-sm leading-snug">Parent-Teacher Conference This Friday</h4>
+                                        <p class="text-xs text-slate-400 leading-relaxed font-medium">
+                                            Mid-term assessment portfolios will be reviewed and discussed with designated advisors. Video conference links have been sent via email.
+                                        </p>
+                                    </div>
+
+                                    <!-- Announcement item 2 -->
+                                    <div class="space-y-2 pb-6 border-b border-slate-850">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[10px] uppercase font-extrabold text-brand-400 bg-brand-950/80 border border-brand-500/20 px-2.5 py-1 rounded-md font-semibold">General Update</span>
+                                            <span class="text-[11px] text-slate-500 font-semibold">Yesterday</span>
+                                        </div>
+                                        <h4 class="font-bold text-white text-sm leading-snug">Robotics Club Registration Open</h4>
+                                        <p class="text-xs text-slate-400 leading-relaxed font-medium">
+                                            Secure your spot for the Fall National Robotics Tournament. Team trials begin this Tuesday in Lab D. Entry is free of charge.
+                                        </p>
+                                    </div>
+
+                                    <!-- Announcement item 3 -->
+                                    <div class="space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-[10px] uppercase font-extrabold text-emerald-400 bg-emerald-950/80 border border-emerald-500/20 px-2.5 py-1 rounded-md font-semibold">Sports Day</span>
+                                            <span class="text-[11px] text-slate-500 font-semibold">3 days ago</span>
+                                        </div>
+                                        <h4 class="font-bold text-white text-sm leading-snug">Annual Athletics Sign-Up</h4>
+                                        <p class="text-xs text-slate-400 leading-relaxed font-medium">
+                                            Showcase your athletic skills. Event selection forms are accessible via the portal. The deadline is next Friday.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Calendar Quick Look Card -->
+                            <div class="bg-slate-900/60 rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-sm">
+                                <h3 class="font-extrabold text-white text-lg flex items-center gap-2 mb-6">
+                                    <i class="fa-solid fa-calendar-days text-brand-400"></i> Upcoming Events
+                                </h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 bg-brand-950 border border-brand-500/20 rounded-xl flex flex-col items-center justify-center text-brand-300 shrink-0">
+                                            <span class="text-xs uppercase font-extrabold text-[10px] -mb-1">Jun</span>
+                                            <span class="text-lg font-black">20</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-bold text-white">Summer Science Expo 2026</h4>
+                                            <p class="text-[11px] text-slate-400 font-medium">Starts at 10:00 AM • Main Atrium</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 bg-indigo-950 border border-indigo-500/20 rounded-xl flex flex-col items-center justify-center text-indigo-300 shrink-0">
+                                            <span class="text-xs uppercase font-extrabold text-[10px] -mb-1">Jul</span>
+                                            <span class="text-lg font-black">04</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-bold text-white">Independence Day Recess</h4>
+                                            <p class="text-[11px] text-slate-400 font-medium">School Closed • National Holiday</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-12 h-12 bg-emerald-950 border border-emerald-500/20 rounded-xl flex flex-col items-center justify-center text-emerald-300 shrink-0">
+                                            <span class="text-xs uppercase font-extrabold text-[10px] -mb-1">Jul</span>
+                                            <span class="text-lg font-black">15</span>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-bold text-white">Scholastic Scholarship Tests</h4>
+                                            <p class="text-[11px] text-slate-400 font-medium font-medium">Registration Closes Online • Main Campus</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================== PAGE 3: CONTACT US PAGE ========================================== -->
+        <div id="page-contact" class="page-transition hidden-page">
+            <section class="py-12 bg-dark-950">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    
+                    <!-- Header -->
+                    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-400">Get In Touch</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-white">We Are Here to Assist You</h1>
+                        <p class="text-slate-400 font-medium">Reach out for general admissions, portal support, campus tours, or administrative inquiries.</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-12 items-start">
+                        <!-- Left Side: Interactive Contact Form (Span 7) -->
+                        <div class="lg:col-span-7 bg-slate-900/60 p-8 sm:p-10 rounded-3xl border border-slate-800 shadow-xl">
+                            <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-brand-400"></i> Send a Direct Inquiry
+                            </h2>
+                            
+                            <form id="school-contact-form" onsubmit="handleContactFormSubmit(event)" class="space-y-6">
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2" for="first-name">First Name *</label>
+                                        <input type="text" id="first-name" required class="w-full px-4 py-3 rounded-xl border border-slate-850 text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-950/80 hover:bg-slate-950 transition-all text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2" for="last-name">Last Name *</label>
+                                        <input type="text" id="last-name" required class="w-full px-4 py-3 rounded-xl border border-slate-850 text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-950/80 hover:bg-slate-950 transition-all text-white">
+                                    </div>
+                                </div>
+
+                                <div class="grid sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2" for="email">Email Address *</label>
+                                        <input type="email" id="email" required class="w-full px-4 py-3 rounded-xl border border-slate-850 text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-950/80 hover:bg-slate-950 transition-all text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2" for="phone">Phone Number</label>
+                                        <input type="tel" id="phone" class="w-full px-4 py-3 rounded-xl border border-slate-850 text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-950/80 hover:bg-slate-950 transition-all text-white" placeholder="(555) 000-0000">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2" for="inquiry-type">Inquiry Type *</label>
+                                    <select id="inquiry-type" required class="w-full px-4 py-3 rounded-xl border border-slate-850 text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-950/80 hover:bg-slate-950 transition-all text-white">
+                                        <option value="Prospective Parent / Student Inquiry" class="bg-slate-900">Prospective Parent / Student</option>
+                                        <option value="Current Student / Portal Support" class="bg-slate-900">Current Student / Portal Support</option>
+                                        <option value="Careers & Employment Inquiry" class="bg-slate-900">Careers &amp; Employment Opportunities</option>
+                                        <option value="Business / Vendor Partnership" class="bg-slate-900">Business / Vendor Partnership</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2" for="message">Detailed Message *</label>
+                                    <textarea id="message" rows="5" required class="w-full px-4 py-3 rounded-xl border border-slate-850 text-sm font-semibold focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-950/80 hover:bg-slate-950 transition-all text-white" placeholder="How can our school team assist you?..."></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-4 px-6 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 transition-all shadow-lg hover:shadow-brand-500/20 flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> Send Inquiry Securely
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Right Side: Contact Details & Vector Map (Span 5) -->
+                        <div class="lg:col-span-5 space-y-8">
+                            
+                            <!-- Address Details Block -->
+                            <div class="bg-slate-900/60 p-8 rounded-3xl border border-slate-800 shadow-lg space-y-6">
+                                <h3 class="text-xl font-bold text-white border-b border-slate-800 pb-4">Campus Coordinates</h3>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-10 h-10 rounded-xl bg-brand-950 border border-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-extrabold text-slate-500 uppercase tracking-wider font-semibold">Main Address</p>
+                                            <p class="text-sm font-semibold text-white">Gnanganga Educational Circle</p>
+                                            <p class="text-sm text-slate-400 font-medium">Ambawadi Core Hub, Ahmedabad, India</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-10 h-10 rounded-xl bg-indigo-950 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-extrabold text-slate-500 uppercase tracking-wider font-semibold">Registrar Phone</p>
+                                            <p class="text-sm font-semibold text-white">+91 79 5550 0199</p>
+                                            <p class="text-sm text-slate-400 font-medium">Office Hours: Monday–Friday, 8:00 AM – 4:00 PM</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex items-start gap-4">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-950 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-extrabold text-slate-500 uppercase tracking-wider font-semibold">Admissions Email</p>
+                                            <p class="text-sm font-semibold text-white font-semibold">admissions@gnanganga.edu.in</p>
+                                            <p class="text-sm text-slate-400 font-medium">We respond within 24 business hours.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Styled Map Block -->
+                            <div class="bg-gradient-to-tr from-slate-900 to-brand-950 p-6 rounded-3xl text-white shadow-xl relative overflow-hidden group border border-slate-800">
+                                <div class="absolute inset-0 bg-cover bg-center opacity-10 mix-blend-overlay" style="background-image: url('https://placehold.co/600x400/000/fff?text=Map+Pattern');"></div>
+                                
+                                <div class="relative z-10 flex flex-col justify-between h-48">
+                                    <div>
+                                        <span class="bg-brand-500/10 text-brand-400 text-[10px] uppercase tracking-widest font-bold px-2.5 py-1 rounded-full border border-brand-500/20 font-semibold">
+                                            Campus Map Guide
+                                        </span>
+                                        <h3 class="text-lg font-bold text-white mt-3">Interactive Campus Vector</h3>
+                                        <p class="text-xs text-slate-300 font-medium">Navigate our school grounds, administrative buildings, and athletic complexes with ease.</p>
+                                    </div>
+
+                                    <button onclick="triggerToast('Opening spatial vector map...')" class="w-full text-center py-2.5 bg-white/10 hover:bg-white/15 border border-white/10 rounded-xl text-xs font-bold text-white transition-all flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-map-location-dot"></i> View Vector Campus Map
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg-slate-950 text-slate-400 pt-16 pb-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Footer Info / Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center shadow-md">
+                            <i class="fa-solid fa-graduation-cap text-white text-xl"></i>
+                        </div>
+                        <span class="text-lg font-black text-white tracking-tight">GNANGANGA SCHOOL</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed font-medium">
+                        Establishing educational gold standards since 1994. Building strong minds and outstanding moral integrity through dedicated curricula.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="#" class="w-8 h-8 rounded-lg bg-slate-900 text-slate-400 hover:text-white hover:bg-brand-600 transition-all flex items-center justify-center text-xs">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-lg bg-slate-900 text-slate-400 hover:text-white hover:bg-brand-600 transition-all flex items-center justify-center text-xs">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-lg bg-slate-900 text-slate-400 hover:text-white hover:bg-brand-600 transition-all flex items-center justify-center text-xs">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-lg bg-slate-900 text-slate-400 hover:text-white hover:bg-brand-600 transition-all flex items-center justify-center text-xs">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Academics -->
+                <div>
+                    <h4 class="text-white text-xs font-extrabold uppercase tracking-widest mb-4">Academics</h4>
+                    <ul class="space-y-2.5 text-xs font-semibold">
+                        <li><a href="#" onclick="navigateTo('home')" class="hover:text-brand-400 transition-all">Middle School Curricula</a></li>
+                        <li><a href="#" onclick="navigateTo('home')" class="hover:text-brand-400 transition-all">Advanced Placement (AP) Programs</a></li>
+                        <li><a href="#" onclick="navigateTo('home')" class="hover:text-brand-400 transition-all">Robotics &amp; STEM Initiatives</a></li>
+                        <li><a href="#" onclick="navigateTo('home')" class="hover:text-brand-400 transition-all">Student Exchange Programs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Portals & Dashboards -->
+                <div>
+                    <h4 class="text-white text-xs font-extrabold uppercase tracking-widest mb-4">Portal Quick Links</h4>
+                    <ul class="space-y-2.5 text-xs font-semibold">
+                        <li><a href="#" onclick="navigateTo('dashboard'); setDashboardRole('student')" class="hover:text-brand-400 transition-all">Student Hub Portal</a></li>
+                        <li><a href="#" onclick="navigateTo('dashboard'); setDashboardRole('parent')" class="hover:text-brand-400 transition-all">Parent Access View</a></li>
+                        <li><a href="#" onclick="navigateTo('dashboard'); setDashboardRole('faculty')" class="hover:text-brand-400 transition-all">Faculty Desk Dashboard</a></li>
+                        <li><a href="#" onclick="navigateTo('dashboard')" class="hover:text-brand-400 transition-all">Cafeteria Pre-ordering</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div class="space-y-4">
+                    <h4 class="text-white text-xs font-extrabold uppercase tracking-widest mb-4">Join Our Newsletter</h4>
+                    <p class="text-xs text-slate-400 font-medium">Receive weekly updates, campus news, and program insights directly in your inbox.</p>
+                    <div class="relative">
+                        <input type="email" placeholder="Your email address..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none text-white placeholder-slate-500 font-semibold">
+                        <button onclick="triggerToast('Newsletter signup successful!')" class="absolute right-1.5 top-1.5 bottom-1.5 bg-brand-600 hover:bg-brand-700 transition-all text-white px-3.5 rounded-lg text-xs font-bold">
+                            Join
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-slate-900 my-8">
+
+            <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4 font-semibold">
+                <p>© 2026 Gnanganga School of Educational Excellence. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-slate-400">Privacy Policy</a>
+                    <span>•</span>
+                    <a href="#" class="hover:text-slate-400">Terms &amp; Standards</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== MODALS & POPUPS ========================================== -->
+
+    <!-- Modal 1: Admissions Enrollment -->
+    <div id="enrollModal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity" onclick="closeModal('enrollModal')"></div>
+        <div class="bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative z-10 shadow-2xl border border-slate-800 transform scale-100 transition-all text-white">
+            <!-- Close Button -->
+            <button onclick="closeModal('enrollModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 hover:bg-slate-800 rounded-lg">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            
+            <div class="text-center space-y-2 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-brand-950 border border-brand-500/20 text-brand-400 flex items-center justify-center text-xl mx-auto">
+                    <i class="fa-solid fa-file-contract"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-white">Admissions 2026–2027</h3>
+                <p class="text-xs text-slate-400 font-medium">Submit this quick request, and our admissions team will contact you within 12 business hours.</p>
+            </div>
+
+            <form onsubmit="handleEnrollmentSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Full Student Name *</label>
+                    <input type="text" required class="w-full px-4 py-2.5 rounded-xl border border-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-950 text-white font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Intended Grade Level *</label>
+                    <select class="w-full px-4 py-2.5 rounded-xl border border-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-950 text-white font-semibold">
+                        <option class="bg-slate-900">Elementary School (Grades K-5)</option>
+                        <option class="bg-slate-900">Middle School (Grades 6-8)</option>
+                        <option class="bg-slate-900">High School (Grades 9-12)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">Parent/Guardian Contact Number *</label>
+                    <input type="tel" required class="w-full px-4 py-2.5 rounded-xl border border-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none bg-slate-950 text-white font-semibold">
+                </div>
+                
+                <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-bold transition-all shadow-md mt-4">
+                    Submit Application Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Virtual Tour Video Frame -->
+    <div id="videoModal" class="hidden fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm transition-opacity" onclick="closeModal('videoModal')"></div>
+        <div class="bg-slate-950 rounded-3xl max-w-3xl w-full aspect-video relative z-10 shadow-2xl overflow-hidden border border-slate-800">
+            <!-- Close Button -->
+            <button onclick="closeModal('videoModal')" class="absolute top-4 right-4 bg-slate-900/80 text-white hover:text-white p-1.5 hover:bg-slate-800 rounded-lg z-20">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <!-- Simulated Video Presentation Container -->
+            <div class="w-full h-full flex flex-col justify-between p-8 relative overflow-hidden bg-gradient-to-tr from-brand-950 via-slate-900 to-indigo-950">
+                <div class="absolute -top-12 -left-12 w-64 h-64 bg-indigo-500/10 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+                
+                <div class="flex justify-between items-start z-10 font-semibold">
+                    <span class="px-3 py-1 bg-white/10 text-[10px] tracking-wider uppercase font-bold text-slate-300 rounded-md border border-white/10">Showcase Tour</span>
+                    <span class="text-xs text-slate-300">Duration: 03:45</span>
+                </div>
+
+                <div class="text-center max-w-lg mx-auto space-y-4 z-10">
+                    <i class="fa-solid fa-film text-5xl text-brand-400 animate-bounce"></i>
+                    <h2 class="text-2xl font-black text-white">Tour Gnanganga Virtual Space</h2>
+                    <p class="text-xs text-slate-300 leading-relaxed font-medium">
+                        This is a simulated walkthrough presentation displaying the state-of-the-art academic lounges, scientific laboratories, sports domes, and administrative facilities of Gnanganga School.
+                    </p>
+                </div>
+
+                <div class="flex justify-center z-10">
+                    <button onclick="triggerToast('Video starting in high resolution...'); closeModal('videoModal')" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-play"></i> Start Full Stream
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM TOAST FEEDBACK NOTIFICATION CONTAINER (Replacement for alert()) -->
+    <div id="toast-wrapper" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none"></div>
+
+    <!-- JAVASCRIPT LOGIC CONTROLLERS -->
+    <script>
+        // Router state management for Single Page switching
+        function navigateTo(pageId) {
+            const pages = ['home', 'dashboard', 'contact'];
+            
+            pages.forEach(p => {
+                const el = document.getElementById(`page-${p}`);
+                const btn = document.getElementById(`nav-${p}`);
+                
+                if (p === pageId) {
+                    el.classList.remove('hidden-page');
+                    el.classList.add('active-page');
+                    
+                    if (btn) {
+                        btn.className = "nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-white bg-brand-600 transition-all duration-200";
+                    }
+                } else {
+                    el.classList.add('hidden-page');
+                    el.classList.remove('active-page');
+                    
+                    if (btn) {
+                        btn.className = "nav-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-900 transition-all duration-200";
+                    }
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle Responsive Mobile Hamburger Drawer
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = "fa-solid fa-xmark text-xl";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "fa-solid fa-bars text-xl";
+            }
+        }
+
+        // Modals Toggle
+        function openModal(modalId) {
+            const m = document.getElementById(modalId);
+            m.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeModal(modalId) {
+            const m = document.getElementById(modalId);
+            m.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Dashboard Role Switch Dynamic Render Engine
+        function setDashboardRole(role) {
+            const studentBtn = document.getElementById('role-student');
+            const parentBtn = document.getElementById('role-parent');
+            const facultyBtn = document.getElementById('role-faculty');
+            
+            const roleLabel = document.getElementById('dashboard-role-label');
+            const welcomeHeading = document.getElementById('dashboard-welcome-heading');
+            const roleDesc = document.getElementById('dashboard-role-desc');
+            const gpaMetric = document.getElementById('dashboard-metric-gpa');
+            const scheduleList = document.getElementById('schedule-list-container');
+            const assignmentList = document.getElementById('assignments-list-container');
+            const canteenDayLabel = document.getElementById('canteen-day-label');
+
+            const defaultStyle = "px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all";
+            const activeStyle = "px-4 py-2 rounded-lg text-xs font-bold bg-brand-600 text-white transition-all shadow-sm";
+            
+            studentBtn.className = defaultStyle;
+            parentBtn.className = defaultStyle;
+            facultyBtn.className = defaultStyle;
+
+            if (role === 'student') {
+                studentBtn.className = activeStyle;
+                roleLabel.innerText = "Student Portal";
+                roleLabel.className = "inline-block bg-white/20 px-3 py-1 rounded-md text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm shadow-sm";
+                welcomeHeading.innerText = "Welcome Back, Alex Miller!";
+                roleDesc.innerText = "Class of 2027 • Grade XI • Science & STEM Stream";
+                gpaMetric.innerText = "3.94 / 4.0";
+                canteenDayLabel.innerText = "Today's Specials";
+
+                scheduleList.innerHTML = `
+                    <div class="flex items-center gap-3 p-2 bg-slate-950 rounded-xl hover:bg-slate-800/50 transition-all cursor-pointer border border-slate-900">
+                        <span class="w-1.5 h-8 bg-brand-500 rounded-full"></span>
+                        <div class="flex-1">
+                            <p class="text-xs font-bold text-slate-200">Advanced AP Chemistry</p>
+                            <p class="text-[10px] text-slate-400">Period 1 • Room 302 • Dr. Lisa Ray</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-500">08:30 AM</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-2 bg-slate-950 rounded-xl hover:bg-slate-800/50 transition-all cursor-pointer border border-slate-900">
+                        <span class="w-1.5 h-8 bg-indigo-500 rounded-full"></span>
+                        <div class="flex-1">
+                            <p class="text-xs font-bold text-slate-200">Introduction to Robotics</p>
+                            <p class="text-[10px] text-slate-400">Period 2 • Lab B • Mr. Kevin Smith</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-500">10:15 AM</span>
+                    </div>
+                `;
+
+                assignmentList.innerHTML = `
+                    <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-800/50 cursor-pointer transition-all border border-transparent hover:border-slate-800">
+                        <input type="checkbox" class="mt-1 w-4 h-4 text-brand-600 border-slate-700 bg-slate-950 rounded focus:ring-brand-500" checked onchange="triggerToast('Updated task status')">
+                        <div>
+                            <p class="text-xs font-bold text-slate-200">Submit Chemistry Lab PDF</p>
+                            <p class="text-[10px] text-slate-400">Completed at 09:00 AM</p>
+                        </div>
+                    </label>
+                    <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-800/50 cursor-pointer transition-all border border-transparent hover:border-slate-800">
+                        <input type="checkbox" class="mt-1 w-4 h-4 text-brand-600 border-slate-700 bg-slate-950 rounded focus:ring-brand-500" onchange="triggerToast('Updated task status')">
+                        <div>
+                            <p class="text-xs font-bold text-slate-200">Complete Pre-Calculus Ex. 4.2</p>
+                            <p class="text-[10px] text-slate-400">Due Tomorrow at 08:30 AM</p>
+                        </div>
+                    </label>
+                `;
+
+            } else if (role === 'parent') {
+                parentBtn.className = activeStyle;
+                roleLabel.innerText = "Parent Hub";
+                roleLabel.className = "inline-block bg-indigo-600 px-3 py-1 rounded-md text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm shadow-sm";
+                welcomeHeading.innerText = "Academic Overview • Miller Family";
+                roleDesc.innerText = "Registered Student: Alex Miller (Grade XI, Science)";
+                gpaMetric.innerText = "98.2% Attend.";
+                canteenDayLabel.innerText = "Parent-Approved Selections";
+
+                scheduleList.innerHTML = `
+                    <div class="flex items-center gap-3 p-2 bg-slate-950 rounded-xl hover:bg-slate-800/50 transition-all cursor-pointer border border-slate-900">
+                        <span class="w-1.5 h-8 bg-emerald-500 rounded-full"></span>
+                        <div class="flex-1">
+                            <p class="text-xs font-bold text-slate-200">Tuition Payment Status</p>
+                            <p class="text-[10px] text-emerald-400 font-bold">Paid on Jun 1 (Transaction #7728)</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-500">Monthly</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-2 bg-slate-950 rounded-xl hover:bg-slate-800/50 transition-all cursor-pointer border border-slate-900">
+                        <span class="w-1.5 h-8 bg-amber-500 rounded-full"></span>
+                        <div class="flex-1">
+                            <p class="text-xs font-bold text-slate-200">Parent-Teacher Conference (Friday)</p>
+                            <p class="text-[10px] text-slate-400">Scheduled time slot: 02:30 PM</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-500">Confirmed</span>
+                    </div>
+                `;
+
+                assignmentList.innerHTML = `
+                    <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-800/50 cursor-pointer transition-all border border-transparent hover:border-slate-800">
+                        <input type="checkbox" class="mt-1 w-4 h-4 text-emerald-500 border-slate-700 bg-slate-950 rounded" checked disabled>
+                        <div>
+                            <p class="text-xs font-bold text-slate-200">Review End-of-Term Report Cards</p>
+                            <p class="text-[10px] text-slate-400">Signed and Approved Electronically</p>
+                        </div>
+                    </label>
+                    <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-800/50 cursor-pointer transition-all border border-transparent hover:border-slate-800">
+                        <input type="checkbox" class="mt-1 w-4 h-4 text-emerald-500 border-slate-700 bg-slate-950 rounded" onchange="triggerToast('Updated task status')">
+                        <div>
+                            <p class="text-xs font-bold text-slate-200">Authorize Campus Field Trip Form</p>
+                            <p class="text-[10px] text-slate-400 font-medium">Excursion scheduled for July 18</p>
+                        </div>
+                    </label>
+                `;
+
+            } else if (role === 'faculty') {
+                facultyBtn.className = activeStyle;
+                roleLabel.innerText = "Faculty Desk";
+                roleLabel.className = "inline-block bg-amber-600 px-3 py-1 rounded-md text-xs font-bold uppercase tracking-widest text-white backdrop-blur-sm shadow-sm";
+                welcomeHeading.innerText = "Hello, Dr. Lisa Ray";
+                roleDesc.innerText = "Head of AP Science Department • Staff ID #4409";
+                gpaMetric.innerText = "4 Pending Grade";
+                canteenDayLabel.innerText = "Faculty Lounge Options";
+
+                scheduleList.innerHTML = `
+                    <div class="flex items-center gap-3 p-2 bg-slate-950 rounded-xl hover:bg-slate-800/50 transition-all cursor-pointer border border-slate-900">
+                        <span class="w-1.5 h-8 bg-brand-500 rounded-full"></span>
+                        <div class="flex-1">
+                            <p class="text-xs font-bold text-slate-200">Advanced AP Chemistry</p>
+                            <p class="text-[10px] text-slate-400">Period 1 • Room 302 • Class size: 24</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-500">08:30 AM</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-2 bg-slate-950 rounded-xl hover:bg-slate-800/50 transition-all cursor-pointer border border-slate-900">
+                        <span class="w-1.5 h-8 bg-rose-500 rounded-full"></span>
+                        <div class="flex-1">
+                            <p class="text-xs font-bold text-slate-200">Departmental Evaluation Meeting</p>
+                            <p class="text-[10px] text-slate-400">Board Room • Semester Assessment Review</p>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-500">03:30 PM</span>
+                    </div>
+                `;
+
+                assignmentList.innerHTML = `
+                    <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-800/50 cursor-pointer transition-all border border-transparent hover:border-slate-800">
+                        <input type="checkbox" class="mt-1 w-4 h-4 text-brand-600 border-slate-700 bg-slate-950 rounded focus:ring-brand-500" checked onchange="triggerToast('Updated task status')">
+                        <div>
+                            <p class="text-xs font-bold text-slate-200">Publish Grade XI Lab Scores</p>
+                            <p class="text-[10px] text-slate-400 font-medium">Completed • Transferred to Administration Office</p>
+                        </div>
+                    </label>
+                    <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-800/50 cursor-pointer transition-all border border-transparent hover:border-slate-800">
+                        <input type="checkbox" class="mt-1 w-4 h-4 text-brand-600 border-slate-700 bg-slate-950 rounded focus:ring-brand-500" onchange="triggerToast('Updated task status')">
+                        <div>
+                            <p class="text-xs font-bold text-slate-200">Draft Chemistry Lab Papers</p>
+                            <p class="text-[10px] text-slate-400 font-medium font-medium">Review due before tomorrow morning</p>
+                        </div>
+                    </label>
+                `;
+            }
+
+            triggerToast(`Switched portal view to: ${roleLabel.innerText}`);
+        }
+
+        // Handle submissions with mock responses (No raw alert usage!)
+        function handleContactFormSubmit(event) {
+            event.preventDefault();
+            const fName = document.getElementById('first-name').value;
+            const selectValue = document.getElementById('inquiry-type').value;
+
+            const container = document.getElementById('page-contact');
+            const originalHTML = container.innerHTML;
+
+            container.innerHTML = `
+                <div class="max-w-2xl mx-auto py-24 px-4 text-center space-y-6">
+                    <div class="w-20 h-20 rounded-full bg-emerald-950 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-3xl mx-auto animate-bounce">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h1 class="text-4xl font-extrabold text-white">Thank you, ${fName}!</h1>
+                    <p class="text-slate-400 leading-relaxed max-w-lg mx-auto font-medium">
+                        Your inquiry regarding <strong>${selectValue}</strong> has been received by Gnanganga School. We have assigned reference ticket <strong>#GN-${Math.floor(10000 + Math.random() * 90000)}</strong>. One of our admissions coordinators will contact you shortly.
+                    </p>
+                    <div class="pt-6">
+                        <button onclick="reloadContactPage('${encodeURIComponent(originalHTML)}')" class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-bold transition-all shadow-md">
+                            Send Another Message
+                        </button>
+                    </div>
+                </div>
+            `;
+            triggerToast("Inquiry Form Successfully Submitted!");
+        }
+
+        function reloadContactPage(originalEncoded) {
+            const container = document.getElementById('page-contact');
+            container.innerHTML = decodeURIComponent(originalEncoded);
+        }
+
+        function handleEnrollmentSubmit(event) {
+            event.preventDefault();
+            closeModal('enrollModal');
+            triggerToast("Enrollment application created successfully!");
+        }
+
+        // Helper dynamic toast launcher
+        function triggerToast(message) {
+            const wrapper = document.getElementById('toast-wrapper');
+            const toast = document.createElement('div');
+            
+            toast.className = "bg-slate-900/95 backdrop-blur-md text-white px-5 py-3.5 rounded-2xl text-xs font-semibold shadow-2xl border border-slate-800 pointer-events-auto flex items-center gap-3 animate-slide-up transform translate-y-4 opacity-0 transition-all duration-300";
+            toast.innerHTML = `
+                <i class="fa-solid fa-circle-info text-brand-400 text-base"></i>
+                <span>${message}</span>
+            `;
+
+            wrapper.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
